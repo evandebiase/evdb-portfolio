@@ -5,18 +5,16 @@ import { useCallback } from "react";
 export function ThemeToggle() {
   const toggle = useCallback(() => {
     const html = document.documentElement;
-    const nextLight = html.getAttribute("data-theme") !== "light";
-    if (nextLight) {
-      html.setAttribute("data-theme", "light");
-      try {
-        localStorage.setItem("theme", "light");
-      } catch {}
-    } else {
-      html.removeAttribute("data-theme");
-      try {
-        localStorage.setItem("theme", "dark");
-      } catch {}
-    }
+    const explicit = html.getAttribute("data-theme");
+    const currentlyLight =
+      explicit === "light" ||
+      (explicit === null &&
+        window.matchMedia("(prefers-color-scheme: light)").matches);
+    const next = currentlyLight ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
   }, []);
 
   return (

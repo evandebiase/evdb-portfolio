@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Default: night mode. Deep navy surfaces, soft off-white type, warmed
+/* Baseline: night. Deep navy surfaces, soft off-white type, warmed
    terracotta accent. Values are space-separated RGB channels so Tailwind
    opacity modifiers keep working. */
 :root {
@@ -21,7 +21,26 @@
   --c-clay-light: 216 130 106;
 }
 
-/* Day mode: user-toggled via ThemeToggle. Cream paper, warm ink, terracotta. */
+/* Follow the OS when the user has not explicitly picked. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --c-cream: 245 240 230;
+    --c-cream-50: 250 246 236;
+    --c-cream-100: 245 240 230;
+    --c-cream-200: 237 230 213;
+    --c-cream-300: 224 213 188;
+    --c-ink: 22 21 19;
+    --c-ink-soft: 45 38 32;
+    --c-ink-muted: 139 129 117;
+    --c-ink-line: 26 26 26;
+    --c-clay: 180 81 62;
+    --c-clay-dark: 138 60 44;
+    --c-clay-light: 209 121 97;
+  }
+}
+
+/* Explicit override from the toggle. Wins over system preference. */
 :root[data-theme="light"] {
   color-scheme: light;
   --c-cream: 245 240 230;
@@ -81,10 +100,19 @@ body {
   scrollbar-width: none;
 }
 
-/* ThemeToggle icon swap. Default (night): sun shown, moon hidden.
-   Light theme flips them. */
+/* ThemeToggle icon swap. In whatever mode is actually rendering,
+   show the icon for the opposite mode (sun = "switch to light",
+   moon = "switch to dark"). */
 [data-theme-icon="light"] {
   display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) [data-theme-icon="dark"] {
+    display: none;
+  }
+  :root:not([data-theme]) [data-theme-icon="light"] {
+    display: inline-block;
+  }
 }
 :root[data-theme="light"] [data-theme-icon="dark"] {
   display: none;
