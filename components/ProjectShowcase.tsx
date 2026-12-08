@@ -11,7 +11,11 @@ const FRAME_HEIGHT = 844;
 // Height of the Chrome-mobile-style top chrome (status bar + URL bar) that
 // sits above every embed. Sized to roughly match iPhone 15 Pro proportions
 // (status ~54pt + URL ~44pt out of 852pt screen ≈ 11.5%).
-const TOP_CHROME_PX = 58;
+const TOP_CHROME_PX = 62;
+// Explicit split so the status bar (which has to hold the Dynamic Island)
+// gets a stable height regardless of what else sits in the chrome.
+const STATUS_BAR_PX = 32;
+const URL_BAR_PX = TOP_CHROME_PX - STATUS_BAR_PX;
 
 type Props = {
   project: Project;
@@ -223,24 +227,30 @@ function PhoneTopCap({ domain }: { domain: string }) {
       style={{ height: `${TOP_CHROME_PX}px` }}
     >
       {/* Status bar: time left, Dynamic Island pill center, radio cluster right */}
-      <div className="relative flex flex-1 items-center justify-between px-[12px]">
-        <span className="font-sans text-[11px] font-semibold tabular-nums">
+      <div
+        className="relative flex items-center justify-between px-[14px]"
+        style={{ height: `${STATUS_BAR_PX}px` }}
+      >
+        <span className="font-sans text-[11px] font-semibold leading-none tabular-nums tracking-tight">
           12:06
         </span>
         <span
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black"
           style={{ width: "52px", height: "14px" }}
         />
-        <span className="flex items-center gap-[4px] text-ink">
+        <span className="flex items-center gap-[5px] text-ink">
           <SignalGlyph />
           <WifiGlyph />
           <BatteryGlyph />
         </span>
       </div>
       {/* URL bar — info icon + hostname, same color surface as status */}
-      <div className="flex flex-1 items-center justify-center gap-[4px] pb-[4px]">
+      <div
+        className="flex items-center justify-center gap-[5px] px-[14px]"
+        style={{ height: `${URL_BAR_PX}px` }}
+      >
         <InfoGlyph />
-        <span className="max-w-[80%] truncate font-sans text-[10px] font-medium text-ink">
+        <span className="truncate font-sans text-[10px] font-medium leading-none tracking-tight text-ink">
           {domain}
         </span>
       </div>
