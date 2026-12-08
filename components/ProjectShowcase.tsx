@@ -236,9 +236,10 @@ function LivePreview({ project }: { project: Project }) {
             transform: `translate(0, ${STATUS_BAR_HEIGHT}px) scale(${scale})`,
             transformOrigin: "top left"
           }}
-          // pointer-events-none lets the wrapper <a> catch clicks and the
-          // parent page handle wheel scrolling over the iframe area.
-          className="pointer-events-none absolute left-0 top-0 block"
+          // Iframe is fully interactive: scroll, hover, in-iframe clicks.
+          // The wrapper <a> still catches clicks on the gradient background
+          // outside the mockup, so the colored tile acts as the new-tab link.
+          className="absolute left-0 top-0 block"
         />
       ) : null}
     </div>
