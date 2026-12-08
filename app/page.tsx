@@ -4,8 +4,6 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { projects } from "@/data/projects";
 
 export default function HomePage() {
-  const [hero, ...rest] = projects;
-
   return (
     <>
       {/* Identity row + inline project index. One compact band above the fold
@@ -117,25 +115,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Lead project: full-width live embed, straight into the proof. */}
-      <ProjectShowcase project={hero} variant="hero" />
-
-      {/* Projects 02-06 as a two-up grid of compact live embeds. */}
-      <section className="border-t border-ink/10 pb-20 pt-10 md:pb-28 md:pt-14">
+      {/* All six live embeds, same size, in a two-up grid. */}
+      <section className="pb-20 pt-8 md:pb-28 md:pt-10">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <ScrollReveal>
-            <div className="mb-8 flex items-center gap-6 md:mb-10">
-              <p className="font-mono text-eyebrow uppercase text-ink-muted">
-                More live work
-              </p>
-              <div className="h-px flex-1 bg-ink/15" />
-              <p className="font-mono text-eyebrow uppercase text-ink-muted">
-                {rest.length} sites
-              </p>
-            </div>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16 [&>div:last-child:nth-child(odd)]:md:col-span-2">
-            {rest.map((project) => (
+          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
+            {projects.map((project) => (
               <div key={project.slug} className="min-w-0">
                 <ProjectShowcase project={project} variant="card" />
               </div>
