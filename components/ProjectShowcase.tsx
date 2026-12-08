@@ -8,9 +8,15 @@ import { cn } from "@/lib/utils";
 // without horizontal scroll inside the mobile frame.
 const FRAME_WIDTH = 390;
 const FRAME_HEIGHT = 844;
-// Over-draw the iframe by one scrollbar width so the embed's own vertical
-// scrollbar sits past the mask's right edge and gets clipped away.
-const SCROLLBAR_GUTTER = 20;
+// Over-draw the iframe horizontally so the embed's native scrollbar sits past
+// the mask's edge. The iframe is then shifted LEFT by half this gutter so the
+// embed's own center stays centered in the visible frame (no horizontal push).
+// Must be at least 2× the widest scrollbar (~20px) to fully clip it on either
+// side after the symmetric shift.
+const SCROLLBAR_GUTTER = 44;
+// Softly fade the iframe's top edge into the dark bezel beneath so the top of
+// the screen has breathing room without a hard color band on top of the embed.
+const TOP_FADE = 32;
 
 type Props = {
   project: Project;
@@ -95,10 +101,11 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
           boxShadow: "0 25px 40px -8px rgba(0,0,0,0.35)"
         }}
       >
-        {/* Screen — just the bezel and the embed, no fake status chrome. */}
+        {/* Screen. Background matches the bezel so the top mask-fade reveals
+            a seamless dark edge instead of a mismatched color band. */}
         <div
-          className="relative overflow-hidden rounded-[2.25rem] bg-white"
-          style={{ aspectRatio: "390 / 844" }}
+          className="relative overflow-hidden rounded-[2.25rem]"
+          style={{ aspectRatio: "390 / 844", background: "#0a0a10" }}
         >
           {children}
         </div>
@@ -150,8 +157,17 @@ function LivePreview({
     );
   }
 
+  // Shift the iframe LEFT by half the scrollbar gutter (in rendered pixels)
+  // so the embed's own center stays centered in the visible mask. Without
+  // this, over-drawing the width would push the embed sideways.
+  const leftShift = -(SCROLLBAR_GUTTER / 2) * scale;
+  // Soft fade from the dark screen bg into the embed. Produces a uniform
+  // top transition on every tile — no colored band, just the bezel bleeding
+  // gently into whatever hero the embed is showing.
+  const topFadeMask = `linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.35) ${TOP_FADE / 2}px, black ${TOP_FADE}px, black 100%)`;
+
   return (
-    <div ref={wrapRef} className="relative h-full w-full overflow-hidden bg-white">
+    <div ref={wrapRef} className="relative h-full w-full overflow-hidden">
       {!loaded && !failed && (
         <div className="absolute inset-0 grid place-items-center bg-cream-50">
           <span className="font-mono text-[9px] uppercase tracking-widest text-ink-muted">
@@ -171,19 +187,18 @@ function LivePreview({
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           style={{
-            // Width over-draws so the embed's native scrollbar renders past
-            // the mask's right edge and gets clipped by the parent's
-            // overflow:hidden; height reaches the top so each embed's hero
-            // fills behind the status-bar icons.
             width: `${FRAME_WIDTH + SCROLLBAR_GUTTER}px`,
             height: `${FRAME_HEIGHT}px`,
+            left: `${leftShift}px`,
             transform: `scale(${scale})`,
-            transformOrigin: "top left"
+            transformOrigin: "top left",
+            maskImage: topFadeMask,
+            WebkitMaskImage: topFadeMask
           }}
           // Iframe is fully interactive: scroll, hover, in-iframe clicks.
           // The wrapper <a> still catches clicks on the gradient background
           // outside the mockup, so the colored tile acts as the new-tab link.
-          className="absolute left-0 top-0 block"
+          className="absolute top-0 block"
         />
       ) : null}
     </div>
