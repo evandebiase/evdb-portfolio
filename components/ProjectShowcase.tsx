@@ -73,16 +73,9 @@ function ProjectHero({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-
   return (
-    <motion.section
-      ref={ref}
+    <section
       id={project.slug}
-      initial={{ opacity: 0, y: 30 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="group scroll-mt-28"
       style={{ ["--accent" as never]: project.accent ?? "#B4513E" }}
     >
@@ -106,7 +99,7 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
         <VisitButton project={project} compact />
       </div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -197,27 +190,25 @@ function ShowcasePane({
 }
 
 function LivePreview({ project }: { project: Project }) {
-  const paneRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(paneRef, { once: true, margin: "-20px" });
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
   // Browsers do not fire iframe.onerror when a target refuses framing via
   // X-Frame-Options or CSP frame-ancestors, so a timed watchdog is the only
   // way to swap in the styled fallback instead of the browser's broken-doc
-  // UI. Start it once the pane is actually in view (iframes load lazily).
+  // UI.
   useEffect(() => {
-    if (!inView || loaded || failed) return;
+    if (loaded || failed) return;
     const timer = window.setTimeout(() => setFailed(true), 6000);
     return () => window.clearTimeout(timer);
-  }, [inView, loaded, failed]);
+  }, [loaded, failed]);
 
   if (!project.liveUrl) {
     return <PreviewPlaceholder label="Live URL coming soon" accent={project.accent} />;
   }
 
   return (
-    <div ref={paneRef} className="relative h-full w-full overflow-hidden bg-white">
+    <div className="relative h-full w-full overflow-hidden bg-white">
       {!loaded && !failed && (
         <div className="absolute inset-0 grid place-items-center bg-cream-50">
           <span className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">
@@ -234,7 +225,6 @@ function LivePreview({ project }: { project: Project }) {
         <iframe
           src={project.liveUrl}
           title={`${project.title} — live preview`}
-          loading="lazy"
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           referrerPolicy="strict-origin-when-cross-origin"
           onLoad={() => setLoaded(true)}
