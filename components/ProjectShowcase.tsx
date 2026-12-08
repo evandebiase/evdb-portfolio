@@ -19,10 +19,9 @@ const URL_BAR_PX = TOP_CHROME_PX - STATUS_BAR_PX;
 
 type Props = {
   project: Project;
-  eager?: boolean;
 };
 
-export function ProjectShowcase({ project, eager = false }: Props) {
+export function ProjectShowcase({ project }: Props) {
   const accent = project.accent ?? "#B4513E";
   const accent2 = project.accent2 ?? accent;
 
@@ -43,7 +42,7 @@ export function ProjectShowcase({ project, eager = false }: Props) {
         style={{ background: tileBackground }}
       >
         <PhoneFrame>
-          <LivePreview project={project} eager={eager} />
+          <LivePreview project={project} />
         </PhoneFrame>
       </div>
 
@@ -121,13 +120,7 @@ function hostnameOf(url: string): string {
   }
 }
 
-function LivePreview({
-  project,
-  eager = false
-}: {
-  project: Project;
-  eager?: boolean;
-}) {
+function LivePreview({ project }: { project: Project }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -198,7 +191,7 @@ function LivePreview({
           title={`${project.title} — live preview`}
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           referrerPolicy="strict-origin-when-cross-origin"
-          loading={eager ? "eager" : "lazy"}
+          loading="eager"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           style={{

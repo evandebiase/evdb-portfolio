@@ -25,9 +25,9 @@ export default function HomePage() {
       <section className="pb-4 pt-8 md:pb-6 md:pt-10">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-12 lg:grid-cols-3">
-            {projects.map((project, i) => (
+            {projects.map((project) => (
               <div key={project.slug} className="min-w-0">
-                <ProjectShowcase project={project} eager={i < 3} />
+                <ProjectShowcase project={project} />
               </div>
             ))}
           </div>
