@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
         scrolled
           ? "bg-cream/80 backdrop-blur-xl border-b border-ink/5"
           : "bg-transparent"
@@ -61,7 +61,7 @@ export function Header() {
                   <span className="relative z-10">{item.label}</span>
                   <span
                     className={cn(
-                      "absolute inset-x-2 -bottom-0.5 h-px origin-left bg-ink transition-transform duration-500 md:inset-x-3",
+                      "absolute inset-x-2 -bottom-0.5 h-px origin-left bg-ink transition-transform duration-200 md:inset-x-3",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     )}
                   />

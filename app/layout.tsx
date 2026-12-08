@@ -51,6 +51,20 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {/* Warm up TCP + TLS to the live embed origins so their first paint
+            isn't gated on fresh handshakes. */}
+        <link rel="dns-prefetch" href="https://www.offhoursnashville.com" />
+        <link rel="preconnect" href="https://www.offhoursnashville.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://casequestions.ai" />
+        <link rel="preconnect" href="https://casequestions.ai" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://haulhub.co" />
+        <link rel="preconnect" href="https://haulhub.co" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://wtga.live" />
+        <link rel="preconnect" href="https://wtga.live" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://nashvillebiohacking.com" />
+        <link rel="preconnect" href="https://nashvillebiohacking.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://deepcount.co" />
+        <link rel="preconnect" href="https://deepcount.co" crossOrigin="" />
       </head>
       <body className="bg-cream font-sans text-ink antialiased">
         <Header />

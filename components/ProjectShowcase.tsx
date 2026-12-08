@@ -14,9 +14,10 @@ const STATUS_BAR_HEIGHT = 44;
 
 type Props = {
   project: Project;
+  eager?: boolean;
 };
 
-export function ProjectShowcase({ project }: Props) {
+export function ProjectShowcase({ project, eager = false }: Props) {
   const accent = project.accent ?? "#B4513E";
   const accent2 = project.accent2 ?? accent;
 
@@ -33,11 +34,11 @@ export function ProjectShowcase({ project }: Props) {
   const body = (
     <>
       <div
-        className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:brightness-110 md:pb-12 md:pt-14"
+        className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 transition-transform duration-300 ease-out will-change-transform group-hover:-translate-y-1 md:pb-12 md:pt-14"
         style={{ background: tileBackground }}
       >
-        <PhoneFrame accent={accent}>
-          <LivePreview project={project} />
+        <PhoneFrame>
+          <LivePreview project={project} eager={eager} />
         </PhoneFrame>
       </div>
 
@@ -82,27 +83,21 @@ export function ProjectShowcase({ project }: Props) {
   );
 }
 
-function PhoneFrame({
-  children,
-  accent
-}: {
-  children: React.ReactNode;
-  accent: string;
-}) {
+function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className="relative w-full max-w-[260px]"
-      style={{ filter: "drop-shadow(0 25px 40px rgba(0,0,0,0.35))" }}
-    >
+    <div className="relative w-full max-w-[260px]">
       {/* Titanium-feel dark bezel */}
-      <div className="relative rounded-[2.75rem] bg-ink p-[7px]">
+      <div
+        className="relative rounded-[2.75rem] bg-ink p-[7px]"
+        style={{ boxShadow: "0 25px 40px -8px rgba(0,0,0,0.35)" }}
+      >
         {/* Screen */}
         <div
           className="relative overflow-hidden rounded-[2.25rem] bg-white"
           style={{ aspectRatio: "390 / 844" }}
         >
           {children}
-          <StatusBar accent={accent} />
+          <StatusBar />
           {/* Dynamic Island */}
           <div
             aria-hidden
@@ -114,18 +109,20 @@ function PhoneFrame({
   );
 }
 
-function StatusBar({ accent }: { accent: string }) {
-  // Fade the status bar from the tile's accent color at the top (so the top
-  // of the phone screen melts into the aurora behind it) down to transparent
-  // where the iframe takes over. White icons with a soft shadow stay legible
-  // against both the accent tint and the iframe's own hero.
+function StatusBar() {
+  // Frosted-glass that samples whatever's behind it, so the band reads
+  // uniform white on light embeds and tints itself on darker ones — no
+  // per-project color, same chrome on every tile.
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-white"
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-black"
       style={{
-        background: `linear-gradient(to bottom, ${accent}F2 0%, ${accent}B3 45%, ${accent}33 80%, rgba(255,255,255,0) 100%)`,
-        textShadow: "0 1px 2px rgba(0,0,0,0.35)"
+        background:
+          "linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 100%)",
+        backdropFilter: "blur(14px) saturate(180%)",
+        WebkitBackdropFilter: "blur(14px) saturate(180%)",
+        textShadow: "0 1px 1px rgba(255,255,255,0.4)"
       }}
     >
       <span className="leading-none">9:41</span>
@@ -183,7 +180,13 @@ function StatusBar({ accent }: { accent: string }) {
   );
 }
 
-function LivePreview({ project }: { project: Project }) {
+function LivePreview({
+  project,
+  eager = false
+}: {
+  project: Project;
+  eager?: boolean;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -237,6 +240,7 @@ function LivePreview({ project }: { project: Project }) {
           title={`${project.title} — live preview`}
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           referrerPolicy="strict-origin-when-cross-origin"
+          loading={eager ? "eager" : "lazy"}
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           style={{

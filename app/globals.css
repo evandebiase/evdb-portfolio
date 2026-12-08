@@ -67,10 +67,10 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  background: rgb(var(--c-cream));
 }
 
 body {
@@ -79,7 +79,6 @@ body {
     radial-gradient(1200px 700px at 100% 0%, rgb(var(--c-cream-shine) / var(--c-cream-shine-alpha)), transparent 55%),
     radial-gradient(900px 500px at 0% 100%, rgb(var(--c-cream-shine) / calc(var(--c-cream-shine-alpha) * 0.5)), transparent 60%),
     linear-gradient(180deg, rgb(var(--c-cream)) 0%, rgb(var(--c-cream-end)) 100%);
-  background-attachment: fixed;
   color: rgb(var(--c-ink));
   font-feature-settings: "ss01", "ss02", "cv11", "calt";
 }
