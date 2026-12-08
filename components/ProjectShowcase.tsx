@@ -86,10 +86,14 @@ export function ProjectShowcase({ project, eager = false }: Props) {
 function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative w-full max-w-[260px]">
-      {/* Titanium-feel dark bezel */}
+      {/* Titanium-feel bezel — hardcoded dark so it stays a real phone in
+          both light and dark mode (bg-ink flips white in dark). */}
       <div
-        className="relative rounded-[2.75rem] bg-ink p-[7px]"
-        style={{ boxShadow: "0 25px 40px -8px rgba(0,0,0,0.35)" }}
+        className="relative rounded-[2.75rem] p-[7px]"
+        style={{
+          background: "#0a0a10",
+          boxShadow: "0 25px 40px -8px rgba(0,0,0,0.35)"
+        }}
       >
         {/* Screen */}
         <div
@@ -98,10 +102,11 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
         >
           {children}
           <StatusBar />
-          {/* Dynamic Island */}
+          {/* Dynamic Island — always black regardless of theme */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[8px] z-30 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-ink"
+            className="pointer-events-none absolute left-1/2 top-[8px] z-30 h-[18px] w-[72px] -translate-x-1/2 rounded-full"
+            style={{ background: "#0a0a10" }}
           />
         </div>
       </div>
