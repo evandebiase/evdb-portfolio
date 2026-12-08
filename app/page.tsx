@@ -94,7 +94,7 @@ export default function HomePage() {
       </section>
 
       {/* All six live embeds, same size, in a two-up grid. */}
-      <section className="pb-20 pt-8 md:pb-28 md:pt-10">
+      <section className="pb-4 pt-8 md:pb-6 md:pt-10">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
             {projects.map((project) => (
