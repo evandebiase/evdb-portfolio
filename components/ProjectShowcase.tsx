@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 // without horizontal scroll inside the mobile frame.
 const FRAME_WIDTH = 390;
 const FRAME_HEIGHT = 844;
-// Push iframe content down so the Dynamic Island sits on top of the status
-// bar chrome, not on top of each site's hero content.
-const STATUS_BAR_HEIGHT = 44;
+// Over-draw the iframe by one scrollbar width so the embed's own vertical
+// scrollbar sits past the mask's right edge and gets clipped away.
+const SCROLLBAR_GUTTER = 20;
 
 type Props = {
   project: Project;
@@ -245,9 +245,13 @@ function LivePreview({
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           style={{
-            width: `${FRAME_WIDTH}px`,
+            // Width over-draws so the embed's native scrollbar renders past
+            // the mask's right edge and gets clipped by the parent's
+            // overflow:hidden; height reaches the top so each embed's hero
+            // fills behind the status-bar icons.
+            width: `${FRAME_WIDTH + SCROLLBAR_GUTTER}px`,
             height: `${FRAME_HEIGHT}px`,
-            transform: `translate(0, ${STATUS_BAR_HEIGHT}px) scale(${scale})`,
+            transform: `scale(${scale})`,
             transformOrigin: "top left"
           }}
           // Iframe is fully interactive: scroll, hover, in-iframe clicks.
