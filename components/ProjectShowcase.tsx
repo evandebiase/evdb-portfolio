@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-// Render the iframe at a true mobile viewport so embedded sites use their
-// mobile layouts and nothing on the right gets clipped.
-const FRAME_WIDTH = 375;
-const FRAME_HEIGHT = 812;
+// Render the iframe at iPhone 15 Pro width so modern responsive sites fit
+// without horizontal scroll inside the mobile frame.
+const FRAME_WIDTH = 390;
+const FRAME_HEIGHT = 844;
 // Push iframe content down so the Dynamic Island sits on top of the status
 // bar chrome, not on top of each site's hero content.
 const STATUS_BAR_HEIGHT = 44;
@@ -36,24 +36,22 @@ export function ProjectShowcase({ project }: Props) {
         className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:brightness-110 md:pb-12 md:pt-14"
         style={{ background: tileBackground }}
       >
-        <PhoneFrame>
+        <PhoneFrame accent={accent}>
           <LivePreview project={project} />
         </PhoneFrame>
       </div>
 
-      <div className="mt-4 flex items-baseline gap-2">
-        <h3 className="font-serif text-xl leading-none text-ink md:text-2xl">
+      <div className="mt-5 text-center">
+        <h3 className="text-xl font-medium leading-none tracking-tight text-ink transition-colors duration-300 group-hover:text-[var(--accent)] md:text-2xl">
           {project.title}
         </h3>
-        <span
-          aria-hidden
-          className="h-1 w-1 self-center rounded-full"
-          style={{ background: accent }}
-        />
+        <p
+          className="mx-auto mt-2 max-w-[28ch] text-sm leading-snug text-ink-soft"
+          style={{ textWrap: "balance" }}
+        >
+          {project.tagline}
+        </p>
       </div>
-      <p className="mt-2 text-sm leading-snug text-ink-soft">
-        {project.tagline}
-      </p>
     </>
   );
 
@@ -84,7 +82,13 @@ export function ProjectShowcase({ project }: Props) {
   );
 }
 
-function PhoneFrame({ children }: { children: React.ReactNode }) {
+function PhoneFrame({
+  children,
+  accent
+}: {
+  children: React.ReactNode;
+  accent: string;
+}) {
   return (
     <div
       className="relative w-full max-w-[260px]"
@@ -93,9 +97,12 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
       {/* Titanium-feel dark bezel */}
       <div className="relative rounded-[2.75rem] bg-ink p-[7px]">
         {/* Screen */}
-        <div className="relative aspect-[375/812] overflow-hidden rounded-[2.25rem] bg-white">
+        <div
+          className="relative overflow-hidden rounded-[2.25rem] bg-white"
+          style={{ aspectRatio: "390 / 844" }}
+        >
           {children}
-          <StatusBar />
+          <StatusBar accent={accent} />
           {/* Dynamic Island */}
           <div
             aria-hidden
@@ -107,16 +114,18 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function StatusBar() {
+function StatusBar({ accent }: { accent: string }) {
+  // Fade the status bar from the tile's accent color at the top (so the top
+  // of the phone screen melts into the aurora behind it) down to transparent
+  // where the iframe takes over. White icons with a soft shadow stay legible
+  // against both the accent tint and the iframe's own hero.
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-black"
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-white"
       style={{
-        background:
-          "linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 100%)",
-        backdropFilter: "blur(6px)",
-        WebkitBackdropFilter: "blur(6px)"
+        background: `linear-gradient(to bottom, ${accent}F2 0%, ${accent}B3 45%, ${accent}33 80%, rgba(255,255,255,0) 100%)`,
+        textShadow: "0 1px 2px rgba(0,0,0,0.35)"
       }}
     >
       <span className="leading-none">9:41</span>
