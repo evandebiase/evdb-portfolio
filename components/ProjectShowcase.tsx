@@ -115,18 +115,16 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
 }
 
 function StatusBar() {
-  // Solid translucent white band — no backdrop-filter, so nothing gets
-  // pulled up from the iframe hero into the status bar. Uniform across
-  // every tile, white in both themes since the embeds themselves are
-  // light-mode pages.
+  // No background band — the chrome floats directly on the embed. White
+  // ink with mix-blend-mode: difference makes 9:41 / wifi / battery
+  // auto-invert against whatever's behind them, so a dark hero shows
+  // white chrome and a light hero shows dark chrome. Uniform treatment
+  // across every tile regardless of each embed's hero color.
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-black"
-      style={{
-        background:
-          "linear-gradient(to bottom, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 60%, rgba(255,255,255,0) 100%)"
-      }}
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-white"
+      style={{ mixBlendMode: "difference" }}
     >
       <span className="leading-none">9:41</span>
       <div className="flex items-center gap-[4px]">
