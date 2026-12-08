@@ -20,13 +20,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* All six live embeds, same size, in a two-up grid. */}
+      {/* Six colored tiles, each with a mobile-viewport mockup of the live
+          site. Responsive: 1 col → 2 cols → 3 cols. */}
       <section className="pb-4 pt-8 md:pb-6 md:pt-10">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 md:gap-y-12 lg:grid-cols-3">
             {projects.map((project) => (
               <div key={project.slug} className="min-w-0">
-                <ProjectShowcase project={project} variant="card" />
+                <ProjectShowcase project={project} />
               </div>
             ))}
           </div>
