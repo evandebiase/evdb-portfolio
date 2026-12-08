@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-// Iframe natural dimensions. 395 (not 375) gives us a 20px gutter on the
-// right that overflow-hidden clips, hiding the embedded page's scrollbar
-// while still triggering mobile layouts.
-const FRAME_WIDTH = 395;
+// Render the iframe at a true mobile viewport so embedded sites use their
+// mobile layouts and nothing on the right gets clipped.
+const FRAME_WIDTH = 375;
 const FRAME_HEIGHT = 812;
+// Push iframe content down so the Dynamic Island sits on top of the status
+// bar chrome, not on top of each site's hero content.
+const STATUS_BAR_HEIGHT = 44;
 
 type Props = {
   project: Project;
@@ -16,6 +18,16 @@ type Props = {
 
 export function ProjectShowcase({ project }: Props) {
   const accent = project.accent ?? "#B4513E";
+  const accent2 = project.accent2 ?? accent;
+
+  // Aurora: two bold radial blobs over a diagonal base in the accents.
+  const tileBackground = `
+    radial-gradient(circle at 20% 20%, ${accent}E6 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, ${accent2}D9 0%, transparent 55%),
+    radial-gradient(circle at 70% 25%, ${accent2}66 0%, transparent 60%),
+    linear-gradient(140deg, ${accent} 0%, ${accent2} 100%)
+  `;
+
   return (
     <section
       id={project.slug}
@@ -24,9 +36,7 @@ export function ProjectShowcase({ project }: Props) {
     >
       <div
         className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 md:pb-12 md:pt-14"
-        style={{
-          background: `linear-gradient(145deg, ${accent}38 0%, ${accent}14 100%)`
-        }}
+        style={{ background: tileBackground }}
       >
         <PhoneFrame>
           <LivePreview project={project} />
@@ -60,19 +70,87 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="relative w-full max-w-[260px]"
-      style={{ filter: "drop-shadow(0 25px 40px rgba(0,0,0,0.28))" }}
+      style={{ filter: "drop-shadow(0 25px 40px rgba(0,0,0,0.35))" }}
     >
-      {/* iPhone body: titanium-feel dark bezel */}
+      {/* Titanium-feel dark bezel */}
       <div className="relative rounded-[2.75rem] bg-ink p-[7px]">
         {/* Screen */}
         <div className="relative aspect-[375/812] overflow-hidden rounded-[2.25rem] bg-white">
+          {children}
+          <StatusBar />
           {/* Dynamic Island */}
           <div
             aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[8px] z-20 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-ink"
+            className="pointer-events-none absolute left-1/2 top-[8px] z-30 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-ink"
           />
-          {children}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function StatusBar() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-black"
+      style={{
+        background:
+          "linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.75) 55%, rgba(255,255,255,0) 100%)",
+        backdropFilter: "blur(6px)",
+        WebkitBackdropFilter: "blur(6px)"
+      }}
+    >
+      <span className="leading-none">9:41</span>
+      <div className="flex items-center gap-[4px]">
+        {/* Signal bars */}
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="currentColor" aria-hidden>
+          <rect x="0" y="6" width="2.2" height="3" rx="0.5" />
+          <rect x="3.3" y="4" width="2.2" height="5" rx="0.5" />
+          <rect x="6.6" y="2" width="2.2" height="7" rx="0.5" />
+          <rect x="9.9" y="0" width="2.2" height="9" rx="0.5" />
+        </svg>
+        {/* Wi-Fi */}
+        <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden>
+          <path
+            d="M7 8.5a0.9 0.9 0 100-1.8 0.9 0.9 0 000 1.8z"
+            fill="currentColor"
+          />
+          <path
+            d="M3.5 5.6c1-0.9 2.2-1.4 3.5-1.4s2.5 0.5 3.5 1.4"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M1 3.1C2.7 1.6 4.7 0.8 7 0.8s4.3 0.8 6 2.3"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            strokeLinecap="round"
+          />
+        </svg>
+        {/* Battery */}
+        <svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden>
+          <rect
+            x="0.5"
+            y="0.5"
+            width="20"
+            height="10"
+            rx="2.2"
+            stroke="currentColor"
+            strokeOpacity="0.4"
+          />
+          <rect x="2" y="2" width="17" height="7" rx="1.2" fill="currentColor" />
+          <rect
+            x="21.5"
+            y="3.5"
+            width="1.6"
+            height="4"
+            rx="0.5"
+            fill="currentColor"
+            fillOpacity="0.4"
+          />
+        </svg>
       </div>
     </div>
   );
@@ -115,10 +193,7 @@ function LivePreview({ project }: { project: Project }) {
     if (!el) return;
     const update = () => {
       const w = el.clientWidth;
-      // Scale by the visible width (375), not the padded width (395), so
-      // the content lines up edge-to-edge with the 20px scrollbar gutter
-      // clipped off-screen by the parent's overflow-hidden.
-      if (w > 0) setScale(w / 375);
+      if (w > 0) setScale(w / FRAME_WIDTH);
     };
     update();
     const ro = new ResizeObserver(update);
@@ -166,7 +241,7 @@ function LivePreview({ project }: { project: Project }) {
           style={{
             width: `${FRAME_WIDTH}px`,
             height: `${FRAME_HEIGHT}px`,
-            transform: `scale(${scale})`,
+            transform: `translate(0, ${STATUS_BAR_HEIGHT}px) scale(${scale})`,
             transformOrigin: "top left"
           }}
           className="absolute left-0 top-0 block"

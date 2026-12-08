@@ -11,8 +11,10 @@ export type Project = {
   liveUrl?: string;
   // External link the visitor opens in a new tab (often === liveUrl).
   externalUrl?: string;
-  // Accent color override for the project hairlines + dot.
+  // Primary accent color (hairlines, dot, gradient anchor).
   accent?: string;
+  // Secondary vibrant color for the tile aurora gradient.
+  accent2?: string;
 };
 
 export const projects: Project[] = [
@@ -28,7 +30,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Swift", "Postgres"],
     liveUrl: "https://www.offhoursnashville.com",
     externalUrl: "https://www.offhoursnashville.com",
-    accent: "#8A3D5C"
+    accent: "#8A3D5C",
+    accent2: "#F2793D"
   },
   {
     slug: "casequestions",
@@ -42,7 +45,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Claude API", "Neon", "Stripe"],
     liveUrl: "https://casequestions.ai",
     externalUrl: "https://casequestions.ai",
-    accent: "#6E3B3F"
+    accent: "#6E3B3F",
+    accent2: "#D4A450"
   },
   {
     slug: "haulhub",
@@ -56,7 +60,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Postgres", "Stripe", "Mapbox"],
     liveUrl: "https://haulhub.co",
     externalUrl: "https://haulhub.co",
-    accent: "#1F3A5F"
+    accent: "#1F3A5F",
+    accent2: "#4FA3E8"
   },
   {
     slug: "wtga",
@@ -70,7 +75,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Tailwind", "Edge"],
     liveUrl: "https://wtga.live",
     externalUrl: "https://wtga.live",
-    accent: "#B4513E"
+    accent: "#B4513E",
+    accent2: "#E8B547"
   },
   {
     slug: "nashville-biohacking",
@@ -84,7 +90,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Sanity", "Tailwind"],
     liveUrl: "https://nashvillebiohacking.com",
     externalUrl: "https://nashvillebiohacking.com",
-    accent: "#7B6E5A"
+    accent: "#7B6E5A",
+    accent2: "#9FC28A"
   },
   {
     slug: "deepcount",
@@ -98,7 +105,8 @@ export const projects: Project[] = [
     stack: ["Next.js", "Python", "pybaseball", "Postgres"],
     liveUrl: "https://deepcount.co",
     externalUrl: "https://deepcount.co",
-    accent: "#2D5F4F"
+    accent: "#2D5F4F",
+    accent2: "#6FCFC9"
   }
 ];
 
