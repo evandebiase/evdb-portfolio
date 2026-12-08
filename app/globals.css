@@ -2,20 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Baseline: night. Deep navy surfaces, soft off-white type, warmed
-   terracotta accent. Values are space-separated RGB channels so Tailwind
-   opacity modifiers keep working. */
+/* Baseline: night. Neutral charcoal surfaces, bright type, cool highlight.
+   Values are space-separated RGB channels so Tailwind opacity modifiers
+   keep working. --c-cream-end carries the gradient terminus. */
 :root {
   color-scheme: dark;
-  --c-cream: 14 26 48;
-  --c-cream-50: 19 33 59;
-  --c-cream-100: 14 26 48;
-  --c-cream-200: 29 45 74;
-  --c-cream-300: 40 57 90;
-  --c-ink: 234 238 246;
-  --c-ink-soft: 194 203 220;
-  --c-ink-muted: 129 143 168;
-  --c-ink-line: 234 238 246;
+  --c-cream: 16 16 22;
+  --c-cream-end: 8 8 12;
+  --c-cream-shine: 255 255 255;
+  --c-cream-shine-alpha: 0.06;
+  --c-cream-50: 22 22 28;
+  --c-cream-100: 16 16 22;
+  --c-cream-200: 32 32 40;
+  --c-cream-300: 54 54 64;
+  --c-ink: 238 238 242;
+  --c-ink-soft: 198 198 206;
+  --c-ink-muted: 136 136 150;
+  --c-ink-line: 238 238 242;
   --c-clay: 202 107 84;
   --c-clay-dark: 168 80 60;
   --c-clay-light: 216 130 106;
@@ -25,15 +28,18 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --c-cream: 245 240 230;
-    --c-cream-50: 250 246 236;
-    --c-cream-100: 245 240 230;
-    --c-cream-200: 237 230 213;
-    --c-cream-300: 224 213 188;
-    --c-ink: 22 21 19;
-    --c-ink-soft: 45 38 32;
-    --c-ink-muted: 139 129 117;
-    --c-ink-line: 26 26 26;
+    --c-cream: 246 246 248;
+    --c-cream-end: 226 226 232;
+    --c-cream-shine: 255 255 255;
+    --c-cream-shine-alpha: 0.6;
+    --c-cream-50: 252 252 253;
+    --c-cream-100: 246 246 248;
+    --c-cream-200: 232 232 238;
+    --c-cream-300: 210 210 218;
+    --c-ink: 18 18 22;
+    --c-ink-soft: 44 44 52;
+    --c-ink-muted: 126 126 136;
+    --c-ink-line: 20 20 24;
     --c-clay: 180 81 62;
     --c-clay-dark: 138 60 44;
     --c-clay-light: 209 121 97;
@@ -43,15 +49,18 @@
 /* Explicit override from the toggle. Wins over system preference. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-cream: 245 240 230;
-  --c-cream-50: 250 246 236;
-  --c-cream-100: 245 240 230;
-  --c-cream-200: 237 230 213;
-  --c-cream-300: 224 213 188;
-  --c-ink: 22 21 19;
-  --c-ink-soft: 45 38 32;
-  --c-ink-muted: 139 129 117;
-  --c-ink-line: 26 26 26;
+  --c-cream: 246 246 248;
+  --c-cream-end: 226 226 232;
+  --c-cream-shine: 255 255 255;
+  --c-cream-shine-alpha: 0.6;
+  --c-cream-50: 252 252 253;
+  --c-cream-100: 246 246 248;
+  --c-cream-200: 232 232 238;
+  --c-cream-300: 210 210 218;
+  --c-ink: 18 18 22;
+  --c-ink-soft: 44 44 52;
+  --c-ink-muted: 126 126 136;
+  --c-ink-line: 20 20 24;
   --c-clay: 180 81 62;
   --c-clay-dark: 138 60 44;
   --c-clay-light: 209 121 97;
@@ -65,7 +74,12 @@ html {
 }
 
 body {
-  background: rgb(var(--c-cream));
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 700px at 100% 0%, rgb(var(--c-cream-shine) / var(--c-cream-shine-alpha)), transparent 55%),
+    radial-gradient(900px 500px at 0% 100%, rgb(var(--c-cream-shine) / calc(var(--c-cream-shine-alpha) * 0.5)), transparent 60%),
+    linear-gradient(180deg, rgb(var(--c-cream)) 0%, rgb(var(--c-cream-end)) 100%);
+  background-attachment: fixed;
   color: rgb(var(--c-ink));
   font-feature-settings: "ss01", "ss02", "cv11", "calt";
 }
@@ -78,12 +92,12 @@ body {
 /* Editorial pull-quote utility */
 .pull-quote::before {
   content: "“";
-  font-family: var(--font-fraunces);
-  font-size: 4em;
+  font-family: var(--font-sans);
+  font-size: 3em;
   line-height: 0;
-  vertical-align: -0.4em;
+  vertical-align: -0.35em;
   margin-right: 0.05em;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 /* Tabular figures for stats */

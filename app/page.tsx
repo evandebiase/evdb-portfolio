@@ -9,9 +9,9 @@ export default function HomePage() {
       <section className="pt-24 md:pt-28">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <ScrollReveal>
-            <h1 className="max-w-4xl font-serif text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl lg:text-7xl">
+            <h1 className="max-w-4xl text-4xl font-medium leading-[1.05] tracking-tight text-ink md:text-6xl lg:text-7xl">
               Product, brand, and engineering.{" "}
-              <em className="font-light italic">End to end.</em>
+              <span className="font-light text-ink-muted">End to end.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base text-ink-soft md:mt-8 md:text-lg">
               Six live sites below, each shipped solo. Click into any one.

@@ -61,8 +61,8 @@ export default function ContactPage() {
       <div className="mx-auto w-full max-w-5xl px-6 md:px-12">
         <div className="grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-5 md:items-start">
           <div className="md:col-span-2">
-            <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-ink md:text-6xl">
-              Let's <em className="font-light italic">talk.</em>
+            <h1 className="text-5xl font-medium leading-[1.05] tracking-tight text-ink md:text-6xl">
+              Let's <span className="font-light text-ink-muted">talk.</span>
             </h1>
             <p className="mt-5 text-base text-ink-soft md:text-lg">
               Tell me what you're building. Reply within one business day.
