@@ -87,28 +87,6 @@ export default function HomePage() {
                 <p className="text-base leading-relaxed text-ink-soft md:text-lg">
                   Product, brand, and engineering, end to end. Six live sites below.
                 </p>
-                <ul className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
-                  {projects.map((p) => (
-                    <li key={p.slug}>
-                      <a
-                        href={`#${p.slug}`}
-                        className="group inline-flex items-baseline gap-1.5"
-                      >
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">
-                          {p.index}
-                        </span>
-                        <span className="font-serif text-sm text-ink underline-offset-4 group-hover:underline md:text-base">
-                          {p.title}
-                        </span>
-                        <span
-                          aria-hidden
-                          className="inline-block h-1 w-1 rounded-full"
-                          style={{ background: p.accent }}
-                        />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </ScrollReveal>
