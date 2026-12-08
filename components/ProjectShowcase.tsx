@@ -8,16 +8,10 @@ import { cn } from "@/lib/utils";
 // without horizontal scroll inside the mobile frame.
 const FRAME_WIDTH = 390;
 const FRAME_HEIGHT = 844;
-// Over-draw the iframe horizontally so the embed's native scrollbar sits past
-// the mask's edge. The iframe is then shifted LEFT by half this gutter so the
-// embed's own center stays centered in the visible frame (no horizontal push).
-// Must be at least 2× the widest scrollbar (~20px) to fully clip it on either
-// side after the symmetric shift.
-const SCROLLBAR_GUTTER = 44;
 // Height of the Chrome-mobile-style top chrome (status bar + URL bar) that
 // sits above every embed. Sized to roughly match iPhone 15 Pro proportions
 // (status ~54pt + URL ~44pt out of 852pt screen ≈ 11.5%).
-const TOP_CHROME_PX = 50;
+const TOP_CHROME_PX = 58;
 
 type Props = {
   project: Project;
@@ -168,10 +162,6 @@ function LivePreview({
   }
 
   const domain = hostnameOf(project.liveUrl);
-  // Shift the iframe LEFT by half the scrollbar gutter (in rendered pixels)
-  // so the embed's own center stays centered in the visible mask. Without
-  // this, over-drawing the width would push the embed sideways.
-  const leftShift = -(SCROLLBAR_GUTTER / 2) * scale;
   // Shrink the iframe's native height so, once scaled, it exactly fills the
   // area beneath the top chrome. Avoids cropping content behind the chrome
   // and keeps the embed's own bottom aligned with the phone's bottom bezel.
@@ -208,9 +198,9 @@ function LivePreview({
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
           style={{
-            width: `${FRAME_WIDTH + SCROLLBAR_GUTTER}px`,
+            width: `${FRAME_WIDTH}px`,
             height: `${nativeHeight}px`,
-            left: `${leftShift}px`,
+            left: 0,
             top: `${TOP_CHROME_PX}px`,
             transform: `scale(${scale})`,
             transformOrigin: "top left"
@@ -233,24 +223,24 @@ function PhoneTopCap({ domain }: { domain: string }) {
       style={{ height: `${TOP_CHROME_PX}px` }}
     >
       {/* Status bar: time left, Dynamic Island pill center, radio cluster right */}
-      <div className="relative flex flex-1 items-center justify-between px-[10px]">
-        <span className="font-sans text-[9px] font-semibold leading-none tabular-nums">
+      <div className="relative flex flex-1 items-center justify-between px-[12px]">
+        <span className="font-sans text-[11px] font-semibold tabular-nums">
           12:06
         </span>
         <span
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black"
-          style={{ width: "44px", height: "12px" }}
+          style={{ width: "52px", height: "14px" }}
         />
-        <span className="flex items-center gap-[3px] text-ink">
+        <span className="flex items-center gap-[4px] text-ink">
           <SignalGlyph />
           <WifiGlyph />
           <BatteryGlyph />
         </span>
       </div>
       {/* URL bar — info icon + hostname, same color surface as status */}
-      <div className="flex flex-1 items-center justify-center gap-[4px] pb-[3px]">
+      <div className="flex flex-1 items-center justify-center gap-[4px] pb-[4px]">
         <InfoGlyph />
-        <span className="max-w-[80%] truncate font-sans text-[8.5px] font-medium leading-none text-ink">
+        <span className="max-w-[80%] truncate font-sans text-[10px] font-medium text-ink">
           {domain}
         </span>
       </div>
@@ -261,8 +251,8 @@ function PhoneTopCap({ domain }: { domain: string }) {
 function SignalGlyph() {
   return (
     <svg
-      width="10"
-      height="8"
+      width="13"
+      height="10"
       viewBox="0 0 16 11"
       fill="currentColor"
       aria-hidden
@@ -278,8 +268,8 @@ function SignalGlyph() {
 function WifiGlyph() {
   return (
     <svg
-      width="9"
-      height="8"
+      width="12"
+      height="10"
       viewBox="0 0 14 11"
       fill="none"
       stroke="currentColor"
@@ -296,7 +286,7 @@ function WifiGlyph() {
 
 function BatteryGlyph() {
   return (
-    <svg width="15" height="8" viewBox="0 0 24 11" fill="none" aria-hidden>
+    <svg width="20" height="10" viewBox="0 0 24 11" fill="none" aria-hidden>
       <rect
         x="0.5"
         y="0.5"
@@ -324,8 +314,8 @@ function BatteryGlyph() {
 function InfoGlyph() {
   return (
     <svg
-      width="8"
-      height="8"
+      width="10"
+      height="10"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
