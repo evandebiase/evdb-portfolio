@@ -101,46 +101,36 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
           style={{ aspectRatio: "390 / 844" }}
         >
           {children}
-          <StatusBar />
-          {/* Dynamic Island — always black regardless of theme */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-[8px] z-30 h-[18px] w-[72px] -translate-x-1/2 rounded-full"
-            style={{ background: "#0a0a10" }}
-          />
+          {/* Dynamic Island containing all status chrome — one dark pill
+              centered at the top so nothing floats loose over each embed's
+              own logo / menu. Stays legible on every embed because the
+              pill itself is opaque dark. */}
+          <StatusIsland />
         </div>
       </div>
     </div>
   );
 }
 
-function StatusBar() {
-  // No background band — the chrome floats directly on the embed. White
-  // ink with mix-blend-mode: difference makes 9:41 / wifi / battery
-  // auto-invert against whatever's behind them, so a dark hero shows
-  // white chrome and a light hero shows dark chrome. Uniform treatment
-  // across every tile regardless of each embed's hero color.
+function StatusIsland() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-white"
-      style={{ mixBlendMode: "difference" }}
+      className="pointer-events-none absolute left-1/2 top-[8px] z-30 flex h-[24px] -translate-x-1/2 items-center gap-[9px] rounded-full px-[11px] text-[9px] font-semibold tracking-tight text-white"
+      style={{ background: "#0a0a10" }}
     >
       <span className="leading-none">9:41</span>
       <div className="flex items-center gap-[4px]">
         {/* Signal bars */}
-        <svg width="14" height="9" viewBox="0 0 14 9" fill="currentColor" aria-hidden>
+        <svg width="12" height="8" viewBox="0 0 14 9" fill="currentColor" aria-hidden>
           <rect x="0" y="6" width="2.2" height="3" rx="0.5" />
           <rect x="3.3" y="4" width="2.2" height="5" rx="0.5" />
           <rect x="6.6" y="2" width="2.2" height="7" rx="0.5" />
           <rect x="9.9" y="0" width="2.2" height="9" rx="0.5" />
         </svg>
         {/* Wi-Fi */}
-        <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden>
-          <path
-            d="M7 8.5a0.9 0.9 0 100-1.8 0.9 0.9 0 000 1.8z"
-            fill="currentColor"
-          />
+        <svg width="10" height="8" viewBox="0 0 14 10" fill="none" aria-hidden>
+          <path d="M7 8.5a0.9 0.9 0 100-1.8 0.9 0.9 0 000 1.8z" fill="currentColor" />
           <path
             d="M3.5 5.6c1-0.9 2.2-1.4 3.5-1.4s2.5 0.5 3.5 1.4"
             stroke="currentColor"
@@ -155,7 +145,7 @@ function StatusBar() {
           />
         </svg>
         {/* Battery */}
-        <svg width="24" height="11" viewBox="0 0 24 11" fill="none" aria-hidden>
+        <svg width="20" height="9" viewBox="0 0 24 11" fill="none" aria-hidden>
           <rect
             x="0.5"
             y="0.5"
@@ -163,7 +153,7 @@ function StatusBar() {
             height="10"
             rx="2.2"
             stroke="currentColor"
-            strokeOpacity="0.4"
+            strokeOpacity="0.5"
           />
           <rect x="2" y="2" width="17" height="7" rx="1.2" fill="currentColor" />
           <rect
@@ -173,7 +163,7 @@ function StatusBar() {
             height="4"
             rx="0.5"
             fill="currentColor"
-            fillOpacity="0.4"
+            fillOpacity="0.5"
           />
         </svg>
       </div>
