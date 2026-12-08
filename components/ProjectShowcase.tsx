@@ -14,9 +14,10 @@ const FRAME_HEIGHT = 844;
 // Must be at least 2× the widest scrollbar (~20px) to fully clip it on either
 // side after the symmetric shift.
 const SCROLLBAR_GUTTER = 44;
-// Softly fade the iframe's top edge into the dark bezel beneath so the top of
-// the screen has breathing room without a hard color band on top of the embed.
-const TOP_FADE = 32;
+// Height of the Chrome-mobile-style top chrome (status bar + URL bar) that
+// sits above every embed. Sized to roughly match iPhone 15 Pro proportions
+// (status ~54pt + URL ~44pt out of 852pt screen ≈ 11.5%).
+const TOP_CHROME_PX = 50;
 
 type Props = {
   project: Project;
@@ -101,8 +102,8 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
           boxShadow: "0 25px 40px -8px rgba(0,0,0,0.35)"
         }}
       >
-        {/* Screen. Background matches the bezel so the top mask-fade reveals
-            a seamless dark edge instead of a mismatched color band. */}
+        {/* Screen. Background matches the bezel so any uncovered area reads
+            as part of the phone rather than as a mismatched color band. */}
         <div
           className="relative overflow-hidden rounded-[2.25rem]"
           style={{ aspectRatio: "390 / 844", background: "#0a0a10" }}
@@ -112,6 +113,14 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
       </div>
     </div>
   );
+}
+
+function hostnameOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }
 
 function LivePreview({
@@ -152,31 +161,43 @@ function LivePreview({
   if (!project.liveUrl) {
     return (
       <div ref={wrapRef} className="relative h-full w-full">
+        <PhoneTopCap domain="" />
         <PreviewPlaceholder label="Live URL coming soon" accent={project.accent} />
       </div>
     );
   }
 
+  const domain = hostnameOf(project.liveUrl);
   // Shift the iframe LEFT by half the scrollbar gutter (in rendered pixels)
   // so the embed's own center stays centered in the visible mask. Without
   // this, over-drawing the width would push the embed sideways.
   const leftShift = -(SCROLLBAR_GUTTER / 2) * scale;
-  // Soft fade from the dark screen bg into the embed. Produces a uniform
-  // top transition on every tile — no colored band, just the bezel bleeding
-  // gently into whatever hero the embed is showing.
-  const topFadeMask = `linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.35) ${TOP_FADE / 2}px, black ${TOP_FADE}px, black 100%)`;
+  // Shrink the iframe's native height so, once scaled, it exactly fills the
+  // area beneath the top chrome. Avoids cropping content behind the chrome
+  // and keeps the embed's own bottom aligned with the phone's bottom bezel.
+  const nativeHeight =
+    scale > 0 ? FRAME_HEIGHT - TOP_CHROME_PX / scale : FRAME_HEIGHT;
 
   return (
     <div ref={wrapRef} className="relative h-full w-full overflow-hidden">
+      <PhoneTopCap domain={domain} />
       {!loaded && !failed && (
-        <div className="absolute inset-0 grid place-items-center bg-cream-50">
+        <div
+          className="absolute inset-x-0 bottom-0 grid place-items-center bg-cream-50"
+          style={{ top: `${TOP_CHROME_PX}px` }}
+        >
           <span className="font-mono text-[9px] uppercase tracking-widest text-ink-muted">
             Loading…
           </span>
         </div>
       )}
       {failed ? (
-        <PreviewPlaceholder label="Embed blocked" accent={project.accent} />
+        <div
+          className="absolute inset-x-0 bottom-0"
+          style={{ top: `${TOP_CHROME_PX}px` }}
+        >
+          <PreviewPlaceholder label="Embed blocked" accent={project.accent} />
+        </div>
       ) : scale > 0 ? (
         <iframe
           src={project.liveUrl}
@@ -188,20 +209,134 @@ function LivePreview({
           onError={() => setFailed(true)}
           style={{
             width: `${FRAME_WIDTH + SCROLLBAR_GUTTER}px`,
-            height: `${FRAME_HEIGHT}px`,
+            height: `${nativeHeight}px`,
             left: `${leftShift}px`,
+            top: `${TOP_CHROME_PX}px`,
             transform: `scale(${scale})`,
-            transformOrigin: "top left",
-            maskImage: topFadeMask,
-            WebkitMaskImage: topFadeMask
+            transformOrigin: "top left"
           }}
           // Iframe is fully interactive: scroll, hover, in-iframe clicks.
           // The wrapper <a> still catches clicks on the gradient background
           // outside the mockup, so the colored tile acts as the new-tab link.
-          className="absolute top-0 block"
+          className="absolute block"
         />
       ) : null}
     </div>
+  );
+}
+
+function PhoneTopCap({ domain }: { domain: string }) {
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-x-0 top-0 z-20 flex flex-col bg-cream-50 text-ink"
+      style={{ height: `${TOP_CHROME_PX}px` }}
+    >
+      {/* Status bar: time left, Dynamic Island pill center, radio cluster right */}
+      <div className="relative flex flex-1 items-center justify-between px-[10px]">
+        <span className="font-sans text-[9px] font-semibold leading-none tabular-nums">
+          12:06
+        </span>
+        <span
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black"
+          style={{ width: "44px", height: "12px" }}
+        />
+        <span className="flex items-center gap-[3px] text-ink">
+          <SignalGlyph />
+          <WifiGlyph />
+          <BatteryGlyph />
+        </span>
+      </div>
+      {/* URL bar — info icon + hostname, same color surface as status */}
+      <div className="flex flex-1 items-center justify-center gap-[4px] pb-[3px]">
+        <InfoGlyph />
+        <span className="max-w-[80%] truncate font-sans text-[8.5px] font-medium leading-none text-ink">
+          {domain}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function SignalGlyph() {
+  return (
+    <svg
+      width="10"
+      height="8"
+      viewBox="0 0 16 11"
+      fill="currentColor"
+      aria-hidden
+    >
+      <rect x="0" y="7" width="2.5" height="4" rx="0.4" />
+      <rect x="4" y="5" width="2.5" height="6" rx="0.4" />
+      <rect x="8" y="3" width="2.5" height="8" rx="0.4" />
+      <rect x="12" y="0" width="2.5" height="11" rx="0.4" opacity="0.35" />
+    </svg>
+  );
+}
+
+function WifiGlyph() {
+  return (
+    <svg
+      width="9"
+      height="8"
+      viewBox="0 0 14 11"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <path d="M1 4.2 Q7 -0.5 13 4.2" />
+      <path d="M3 6.6 Q7 3.5 11 6.6" />
+      <circle cx="7" cy="9.3" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function BatteryGlyph() {
+  return (
+    <svg width="15" height="8" viewBox="0 0 24 11" fill="none" aria-hidden>
+      <rect
+        x="0.5"
+        y="0.5"
+        width="20"
+        height="10"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        opacity="0.5"
+      />
+      <rect x="2" y="2" width="17" height="7" rx="1" fill="currentColor" />
+      <rect
+        x="21.2"
+        y="3.5"
+        width="1.6"
+        height="4"
+        rx="0.5"
+        fill="currentColor"
+        opacity="0.55"
+      />
+    </svg>
+  );
+}
+
+function InfoGlyph() {
+  return (
+    <svg
+      width="8"
+      height="8"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      aria-hidden
+      className="text-ink-muted"
+    >
+      <circle cx="8" cy="8" r="6.5" />
+      <circle cx="8" cy="4.8" r="0.9" fill="currentColor" stroke="none" />
+      <path d="M8 7.3 L8 11.3" strokeLinecap="round" />
+    </svg>
   );
 }
 
