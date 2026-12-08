@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { projects } from "@/data/projects";
@@ -6,89 +5,17 @@ import { projects } from "@/data/projects";
 export default function HomePage() {
   return (
     <>
-      {/* Identity row + inline project index. One compact band above the fold
-          so the first iframe lands in the first viewport. */}
-      <section className="pt-20 md:pt-24">
+      {/* Hero: the proof claim up front, no reintroduction. */}
+      <section className="pt-24 md:pt-28">
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
           <ScrollReveal>
-            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
-              <div className="flex items-center gap-4 md:col-span-4 lg:col-span-3">
-                <Image
-                  src="/images/avatar.jpg"
-                  alt="Evan DeBiase"
-                  width={112}
-                  height={112}
-                  priority
-                  className="h-12 w-12 shrink-0 rounded-full border border-ink/10 object-cover"
-                />
-                <div className="min-w-0">
-                  <p className="font-serif text-lg leading-tight text-ink">
-                    Evan DeBiase
-                  </p>
-                  <div className="mt-1.5 flex items-center gap-3 text-ink-muted">
-                    <a
-                      href="https://mail.google.com/mail/?view=cm&fs=1&to=evandebiase@gmail.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="Email"
-                      className="transition-colors hover:text-ink"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                        className="h-4 w-4"
-                      >
-                        <rect x="2" y="4" width="20" height="16" rx="2" />
-                        <path d="m2 7 10 6 10-6" />
-                      </svg>
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/evandebiase/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="LinkedIn"
-                      className="transition-colors hover:text-ink"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                        className="h-4 w-4"
-                      >
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                      </svg>
-                    </a>
-                    <a
-                      href="https://github.com/evandebiase"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label="GitHub"
-                      className="transition-colors hover:text-ink"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                        className="h-4 w-4"
-                      >
-                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.77 1.07.77 2.15v3.19c0 .31.21.66.8.55C20.71 21.39 24 17.08 24 12 24 5.65 18.85.5 12 .5z" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="md:col-span-8 lg:col-span-9">
-                <p className="text-base leading-relaxed text-ink-soft md:text-lg">
-                  Product, brand, and engineering, end to end. Six live sites below.
-                </p>
-              </div>
-            </div>
+            <h1 className="max-w-4xl font-serif text-4xl leading-[1.05] tracking-tight text-ink md:text-6xl lg:text-7xl">
+              Product, brand, and engineering.{" "}
+              <em className="font-light italic">End to end.</em>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base text-ink-soft md:mt-8 md:text-lg">
+              Six live sites below, each shipped solo. Click into any one.
+            </p>
           </ScrollReveal>
         </div>
       </section>
