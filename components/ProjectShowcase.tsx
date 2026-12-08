@@ -110,19 +110,17 @@ function PhoneFrame({ children }: { children: React.ReactNode }) {
 }
 
 function StatusBar() {
-  // Frosted-glass that samples whatever's behind it, so the band reads
-  // uniform white on light embeds and tints itself on darker ones — no
-  // per-project color, same chrome on every tile.
+  // Solid translucent white band — no backdrop-filter, so nothing gets
+  // pulled up from the iframe hero into the status bar. Uniform across
+  // every tile, white in both themes since the embeds themselves are
+  // light-mode pages.
   return (
     <div
       aria-hidden
       className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-[44px] items-start justify-between px-[22px] pt-[14px] text-[10px] font-semibold tracking-tight text-black"
       style={{
         background:
-          "linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 100%)",
-        backdropFilter: "blur(14px) saturate(180%)",
-        WebkitBackdropFilter: "blur(14px) saturate(180%)",
-        textShadow: "0 1px 1px rgba(255,255,255,0.4)"
+          "linear-gradient(to bottom, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.92) 60%, rgba(255,255,255,0) 100%)"
       }}
     >
       <span className="leading-none">9:41</span>
