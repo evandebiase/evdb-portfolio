@@ -192,14 +192,6 @@ function ShowcasePane({
       <div className={cn("absolute inset-0", compact ? "pt-7" : "pt-9 md:pt-11")}>
         <LivePreview project={project} />
       </div>
-
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-        style={{
-          boxShadow: `inset 0 0 0 1px ${project.accent ?? "#B4513E"}`
-        }}
-      />
     </div>
   );
 }

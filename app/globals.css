@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Always night mode — deep navy surfaces, soft off-white type, warmed
+/* Default: night mode. Deep navy surfaces, soft off-white type, warmed
    terracotta accent. Values are space-separated RGB channels so Tailwind
    opacity modifiers keep working. */
 :root {
@@ -19,6 +19,23 @@
   --c-clay: 202 107 84;
   --c-clay-dark: 168 80 60;
   --c-clay-light: 216 130 106;
+}
+
+/* Day mode: user-toggled via ThemeToggle. Cream paper, warm ink, terracotta. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-cream: 245 240 230;
+  --c-cream-50: 250 246 236;
+  --c-cream-100: 245 240 230;
+  --c-cream-200: 237 230 213;
+  --c-cream-300: 224 213 188;
+  --c-ink: 22 21 19;
+  --c-ink-soft: 45 38 32;
+  --c-ink-muted: 139 129 117;
+  --c-ink-line: 26 26 26;
+  --c-clay: 180 81 62;
+  --c-clay-dark: 138 60 44;
+  --c-clay-light: 209 121 97;
 }
 
 html {
@@ -62,4 +79,16 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ThemeToggle icon swap. Default (night): sun shown, moon hidden.
+   Light theme flips them. */
+[data-theme-icon="light"] {
+  display: none;
+}
+:root[data-theme="light"] [data-theme-icon="dark"] {
+  display: none;
+}
+:root[data-theme="light"] [data-theme-icon="light"] {
+  display: inline-block;
 }

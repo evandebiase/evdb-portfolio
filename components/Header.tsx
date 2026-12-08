@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
   { href: "/", label: "Work" },
@@ -70,6 +71,8 @@ export function Header() {
               );
             })}
           </nav>
+
+          <ThemeToggle />
 
           <a
             href="https://github.com/evandebiase"
