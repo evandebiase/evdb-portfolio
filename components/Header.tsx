@@ -9,7 +9,6 @@ import { ThemeToggle } from "./ThemeToggle";
 const nav = [
   { href: "/", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/process", label: "Process" },
   { href: "/contact", label: "Contact" }
 ];
 
