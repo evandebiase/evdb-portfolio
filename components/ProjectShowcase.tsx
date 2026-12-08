@@ -237,10 +237,9 @@ function LivePreview({ project }: { project: Project }) {
           loading="lazy"
           sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           referrerPolicy="strict-origin-when-cross-origin"
-          scrolling="no"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className="absolute left-0 top-0 h-full w-full origin-top-left md:h-[133.33%] md:w-[133.33%] md:[transform:scale(0.75)]"
+          className="absolute left-0 top-0 h-full w-[calc(100%+20px)] origin-top-left md:h-[133.33%] md:w-[calc(133.33%+28px)] md:[transform:scale(0.75)]"
         />
       )}
     </div>
