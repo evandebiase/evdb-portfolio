@@ -28,14 +28,12 @@ export function ProjectShowcase({ project }: Props) {
     linear-gradient(140deg, ${accent} 0%, ${accent2} 100%)
   `;
 
-  return (
-    <section
-      id={project.slug}
-      className="group scroll-mt-28"
-      style={{ ["--accent" as never]: accent }}
-    >
+  const href = project.externalUrl ?? project.liveUrl;
+
+  const body = (
+    <>
       <div
-        className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 md:pb-12 md:pt-14"
+        className="relative flex items-center justify-center overflow-hidden rounded-2xl px-6 pb-10 pt-12 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:brightness-110 md:pb-12 md:pt-14"
         style={{ background: tileBackground }}
       >
         <PhoneFrame>
@@ -43,26 +41,46 @@ export function ProjectShowcase({ project }: Props) {
         </PhoneFrame>
       </div>
 
-      <div className="mt-4 flex items-baseline gap-3">
-        <span className="font-mono text-eyebrow uppercase text-ink-muted">
-          N° {project.index}
-        </span>
+      <div className="mt-4 flex items-baseline gap-2">
+        <h3 className="font-serif text-xl leading-none text-ink md:text-2xl">
+          {project.title}
+        </h3>
         <span
           aria-hidden
           className="h-1 w-1 self-center rounded-full"
           style={{ background: accent }}
         />
-        <h3 className="font-serif text-xl leading-none text-ink md:text-2xl">
-          {project.title}
-        </h3>
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <p className="min-w-0 flex-1 text-sm leading-snug text-ink-soft">
-          {project.tagline}
-        </p>
-        <VisitButton project={project} />
-      </div>
-    </section>
+      <p className="mt-2 text-sm leading-snug text-ink-soft">
+        {project.tagline}
+      </p>
+    </>
+  );
+
+  if (!href) {
+    return (
+      <section
+        id={project.slug}
+        className="group scroll-mt-28"
+        style={{ ["--accent" as never]: accent }}
+      >
+        {body}
+      </section>
+    );
+  }
+
+  return (
+    <a
+      id={project.slug}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Open ${project.title} in a new tab`}
+      className="group block scroll-mt-28"
+      style={{ ["--accent" as never]: accent }}
+    >
+      {body}
+    </a>
   );
 }
 
@@ -156,32 +174,6 @@ function StatusBar() {
   );
 }
 
-function VisitButton({ project }: { project: Project }) {
-  if (!project.liveUrl) {
-    return (
-      <span className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1 text-[10px] uppercase tracking-widest text-ink-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-ink-muted/50" />
-        Coming soon
-      </span>
-    );
-  }
-  return (
-    <a
-      href={project.externalUrl ?? project.liveUrl}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-xs font-medium text-cream transition-colors hover:bg-ink-soft"
-    >
-      Open live
-      <span
-        aria-hidden
-        className="h-1.5 w-1.5 rounded-full"
-        style={{ background: project.accent ?? "#B4513E" }}
-      />
-    </a>
-  );
-}
-
 function LivePreview({ project }: { project: Project }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -244,7 +236,9 @@ function LivePreview({ project }: { project: Project }) {
             transform: `translate(0, ${STATUS_BAR_HEIGHT}px) scale(${scale})`,
             transformOrigin: "top left"
           }}
-          className="absolute left-0 top-0 block"
+          // pointer-events-none lets the wrapper <a> catch clicks and the
+          // parent page handle wheel scrolling over the iframe area.
+          className="pointer-events-none absolute left-0 top-0 block"
         />
       ) : null}
     </div>
